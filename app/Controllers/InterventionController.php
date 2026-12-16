@@ -9,7 +9,7 @@ class InterventionController
 {
     public function listeJour(): void
     {
-        $date = $_GET['date'] ?? date('Y-m-d');
+        $date = $_GET['date'] ?? '2026-12-01';
 
         $model = new InterventionModel(Flight::db());
 
