@@ -1,0 +1,48 @@
+
+<?php ob_start(); ?>
+
+<h1>Modifier un étudiant</h1>
+
+<?php if (!empty($error)): ?>
+    <p style="color:red">
+        <?= htmlspecialchars($error) ?>
+    </p>
+<?php endif; ?>
+
+<form action="/etudiant/<?= $e['id'] ?>/modifier" method="POST">
+
+    <p>
+        <label>Nom :</label><br>
+        <input type="text" name="nom"
+               value="<?= htmlspecialchars($e['nom']) ?>" required>
+    </p>
+
+    <p>
+        <label>Prénom :</label><br>
+        <input type="text" name="prenom"
+               value="<?= htmlspecialchars($e['prenom']) ?>" required>
+    </p>
+
+    <p>
+        <label>Email :</label><br>
+        <input type="email" name="email"
+               value="<?= htmlspecialchars($e['email']) ?>" required>
+    </p>
+
+    <p>
+        <label>Promo :</label><br>
+        <input type="text" name="promo"
+               value="<?= htmlspecialchars($e['promo']) ?>" required>
+    </p>
+
+    <p>
+        <input type="submit" value="OK">
+        <a href="/etudiant/<?= $e['id'] ?>">Annuler</a>
+    </p>
+
+</form>
+
+<?php
+$content = ob_get_clean();
+include __DIR__ . '/layout.php';
+?>
