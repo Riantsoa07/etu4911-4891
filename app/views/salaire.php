@@ -1,4 +1,8 @@
-<?php ob_start(); ?>
+<?php ob_start();
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+Flight::set('flight.handle_errors', false);
+ ?>
 
 <h1>Gestion des salaires</h1>
 
