@@ -3,7 +3,7 @@
 
 <h1>Liste des activités par jour</h1>
 
-<form method="GET">
+<form method="GET" action="/liste">
     <label>Date :</label>
     <input type="date" name="date"
            value="<?= htmlspecialchars($date) ?>">
@@ -28,19 +28,19 @@
 
     <?php foreach ($activites as $a): ?>
     <tr>
-        <td><?= htmlspecialchars($a['tracteur_id']) ?></td>
-        <td><?= htmlspecialchars($a['chauffeur_id']) ?></td>
-        <td><?= htmlspecialchars($a['hectares']) ?></td>
-        <td><?= htmlspecialchars($a['recette']) ?></td>
-        <td><?= htmlspecialchars($a['gasoil']) ?></td>
-        <td><?= htmlspecialchars($a['benefice_tracteur']) ?></td>
+        <td><?= htmlspecialchars((string)$a['tracteur_id']) ?></td>
+        <td><?= htmlspecialchars((string)$a['chauffeur_id']) ?></td>
+        <td><?= htmlspecialchars((string)$a['hectares']) ?></td>
+        <td><?= htmlspecialchars((string)$a['recette']) ?></td>
+        <td><?= htmlspecialchars((string)$a['gasoil']) ?></td>
+        <td><?= htmlspecialchars((string)$a['benefice_tracteur']) ?></td>
     </tr>
     <?php endforeach; ?>
 </table>
 
 <h3>
     Bénéfice total du jour :
-    <?= htmlspecialchars($activites[0]['benefice_jour']) ?>
+    <?= htmlspecialchars((string)$activites[0]['benefice_jour']) ?>
 </h3>
 
 <?php else: ?>
