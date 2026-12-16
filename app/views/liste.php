@@ -15,7 +15,11 @@
 </form>
 
 <hr>
-
+<p>
+    <a href="/salaires">
+        Gérer les salaires des chauffeurs
+    </a>
+</p>
 <h2>Liste du <?= htmlspecialchars($date) ?></h2>
 
 <?php if (count($activites) > 0): ?>
