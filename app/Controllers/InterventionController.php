@@ -21,14 +21,18 @@ class InterventionController
         $benefices = $model->getBeneficeParTracteur();
         $beneficesJour = $model->getBeneficeParJour();
 
-        $tracteursDisponibles =$panneModel->getTracteursDisponibles($date);
+        $tracteursDisponibles = $panneModel->getTracteursDisponibles($date);
+
+        // Taux de panne par mois
+        $tauxPannes = $model->getTauxPanneParMois();
 
         Flight::render('liste', [
             'date' => $date,
             'activites' => $activites,
             'benefices' => $benefices,
             'beneficesJour' => $beneficesJour,
-            'tracteursDisponibles' => $tracteursDisponibles
+            'tracteursDisponibles' => $tracteursDisponibles,
+            'tauxPannes' => $tauxPannes
         ]);
     }
 }
