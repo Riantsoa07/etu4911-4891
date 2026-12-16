@@ -41,4 +41,26 @@ class InterventionModel
 
         return $st->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getBeneficeParTracteur(): array
+    {
+        $sql = "
+            SELECT
+                t.immatriculation AS tracteur,
+                SUM(i.recette) AS total_recette,
+                SUM(i.gasoil) AS total_gasoil,
+                SUM(i.recette) - SUM(i.gasoil) AS benefice
+            FROM intervention i
+            JOIN tracteur t
+                ON i.tracteur_id = t.id
+            GROUP BY t.id
+            ORDER BY t.id
+        ";
+    
+        $st = $this->db->query($sql);
+    
+        return $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
+    
 }

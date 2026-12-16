@@ -15,9 +15,12 @@ class InterventionController
 
         $activites = $model->getActiviteParJour($date);
 
+        $benefices = $model->getBeneficeParTracteur();
+
         Flight::render('liste', [
             'date' => $date,
-            'activites' => $activites
+            'activites' => $activites,
+            'benefices' => $benefices
         ]);
     }
 }

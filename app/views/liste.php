@@ -64,6 +64,36 @@
 
 <?php endif; ?>
 
+<hr>
+
+<h2>Total du bénéfice par tracteur</h2>
+
+<?php if (count($benefices) > 0): ?>
+
+<table border="1" cellpadding="8">
+
+    <tr>
+        <th>Tracteur</th>
+        <th>Total recette</th>
+        <th>Total gasoil</th>
+        <th>Bénéfice</th>
+    </tr>
+
+    <?php foreach ($benefices as $b): ?>
+
+    <tr>
+        <td><?= htmlspecialchars($b['tracteur']) ?></td>
+        <td><?= htmlspecialchars((string)$b['total_recette']) ?></td>
+        <td><?= htmlspecialchars((string)$b['total_gasoil']) ?></td>
+        <td><?= htmlspecialchars((string)$b['benefice']) ?></td>
+    </tr>
+
+    <?php endforeach; ?>
+
+</table>
+
+<?php endif; ?>
+
 <?php
 $content = ob_get_clean();
 include __DIR__ . '/layout.php';
