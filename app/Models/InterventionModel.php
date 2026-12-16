@@ -3,32 +3,59 @@ namespace App\Models;
 
 use PDO;
 
-/** Accès à la table etudiant : tout le SQL est ici. */
-class EtudiantModel
+class InterventionModel
 {
-    public function __construct(private PDO $db) {}
+    private PDO $db;
 
-    public function findAll(): array
+    public function __construct(PDO $db)
     {
-        return $this->db->query('SELECT * FROM etudiant ORDER BY id')->fetchAll();
+        $this->db = $db;
     }
 
-    public function find(int $id): ?array
+    // Liste des activités par jour
+    public function getActiviteParJour(string $date): array
     {
-        $st = $this->db->prepare('SELECT * FROM etudiant WHERE id = ?');
-        $st->execute([$id]);
-        return $st->fetch() ?: null;
-    }
+        $sql = "
+            SELECT
+                date_jour,
+                tracteur_id,
+                chauffeur_id,
+                hectares,
+                recette,
+                gasoil,
+                benefice_tracteur,
+                SUM(benefice_tracteur) OVER (
+                    PARTITION BY date_jour
+                ) AS benefice_jour
+            FROM (
+                SELECT
+                    date(i.date_heure_debut) AS date_jour,
+                    t.id AS tracteur_id,
+                    c.id AS chauffeur_id,
+                    SUM(p.surface_hectares) AS hectares,
+                    SUM(i.recette) AS recette,
+                    SUM(i.gasoil) AS gasoil,
+                    SUM(i.recette) - SUM(i.gasoil)
+                        AS benefice_tracteur
+                FROM intervention i
+                JOIN tracteur t
+                    ON i.tracteur_id = t.id
+                JOIN chauffeur c
+                    ON i.chauffeur_id = c.id
+                JOIN parcelle p
+                    ON i.parcelle_id = p.id
+                WHERE date(i.date_heure_debut) = ?
+                GROUP BY
+                    date(i.date_heure_debut),
+                    t.id,
+                    c.id
+            )
+            ORDER BY tracteur_id
+        ";
 
-    public function insert(string $nom, string $prenom, string $email, string $promo): void
-    {
-        $st = $this->db->prepare('INSERT INTO etudiant (nom, prenom, email, promo) VALUES (?, ?, ?, ?)');
-        $st->execute([$nom, $prenom, $email, $promo]);
-    }
+        $st = $this->db->prepare($sql);
+        $st->execute([$date]);
 
-    public function update(int $id, string $nom, string $prenom, string $email, string $promo): void
-    {
-         $st = $this->db->prepare('UPDATE etudiant SET nom = ?, prenom = ?, email = ?, promo = ? WHERE id = ?');
-         $st->execute([$nom, $prenom, $email, $promo, $id]);
+        return $st->fetchAll(PDO::FETCH_ASSOC);
     }
 }
