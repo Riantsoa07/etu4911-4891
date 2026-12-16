@@ -1,6 +1,9 @@
 <?php
+
 namespace App\Models;
+
 use PDO;
+
 class PanneModel
 {
     private PDO $db;
@@ -9,7 +12,7 @@ class PanneModel
     {
         $this->db = $db;
     }
-    // Maka ny tracteurs mbola disponibles amin'ny daty iray
+
     public function getTracteursDisponibles(string $date): array
     {
         $sql = "

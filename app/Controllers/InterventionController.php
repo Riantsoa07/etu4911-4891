@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\InterventionModel;
+use App\Models\PanneModel;
 use Flight;
 
 class InterventionController
@@ -11,17 +12,23 @@ class InterventionController
     {
         $date = $_GET['date'] ?? '2026-12-01';
 
-        $model = new InterventionModel(Flight::db());
+        $db = Flight::db();
+
+        $model = new InterventionModel($db);
+        $panneModel = new PanneModel($db);
 
         $activites = $model->getActiviteParJour($date);
         $benefices = $model->getBeneficeParTracteur();
         $beneficesJour = $model->getBeneficeParJour();
 
+        $tracteursDisponibles =$panneModel->getTracteursDisponibles($date);
+
         Flight::render('liste', [
             'date' => $date,
             'activites' => $activites,
             'benefices' => $benefices,
-            'beneficesJour' => $beneficesJour
+            'beneficesJour' => $beneficesJour,
+            'tracteursDisponibles' => $tracteursDisponibles
         ]);
     }
 }

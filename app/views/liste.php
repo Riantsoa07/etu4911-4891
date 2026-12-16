@@ -125,6 +125,39 @@
 
 <?php endif; ?>
 
+<hr>
+
+<h2>Tracteurs disponibles</h2>
+
+<p>
+    Date choisie :
+    <strong><?= htmlspecialchars($date) ?></strong>
+</p>
+
+<?php if (count($tracteursDisponibles) > 0): ?>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Immatriculation</th>
+        <th>Modèle</th>
+    </tr>
+
+    <?php foreach ($tracteursDisponibles as $t): ?>
+    <tr>
+        <td><?= htmlspecialchars((string)$t['id']) ?></td>
+        <td><?= htmlspecialchars($t['immatriculation']) ?></td>
+        <td><?= htmlspecialchars($t['modele']) ?></td>
+    </tr>
+    <?php endforeach; ?>
+</table>
+
+<?php else: ?>
+
+<p>Aucun tracteur disponible à cette date.</p>
+
+<?php endif; ?>
+
 <?php
 $content = ob_get_clean();
 include __DIR__ . '/layout.php';
