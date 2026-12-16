@@ -2,6 +2,7 @@
 
 use App\Controllers\InterventionController;
 use App\Controllers\SalaireController;
+use App\Controllers\InterventionSaisieController;
 
 // Liste des activités par jour
 Flight::route(
@@ -26,4 +27,14 @@ Flight::route(
 Flight::route(
     'POST /salaires/minimum',
     [SalaireController::class, 'modifierMinimum']
+);
+// Page 1 : formulaire de saisie
+Flight::route(
+    'GET /intervention',
+    [InterventionSaisieController::class, 'index']
+);
+
+Flight::route(
+    'POST /intervention/ajouter',
+    [InterventionSaisieController::class, 'ajouter']
 );
