@@ -94,6 +94,37 @@
 
 <?php endif; ?>
 
+<hr>
+
+<h2>Total du montant bénéfice par jour</h2>
+
+<?php if (count($beneficesJour) > 0): ?>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Jour</th>
+        <th>Total recette</th>
+        <th>Total gasoil</th>
+        <th>Bénéfice</th>
+    </tr>
+
+    <?php foreach ($beneficesJour as $b): ?>
+    <tr>
+        <td><?= htmlspecialchars($b['jour']) ?></td>
+        <td><?= htmlspecialchars((string)$b['total_recette']) ?></td>
+        <td><?= htmlspecialchars((string)$b['total_gasoil']) ?></td>
+        <td><?= htmlspecialchars((string)$b['benefice']) ?></td>
+    </tr>
+    <?php endforeach; ?>
+
+</table>
+
+<?php else: ?>
+
+<p>Aucun bénéfice trouvé.</p>
+
+<?php endif; ?>
+
 <?php
 $content = ob_get_clean();
 include __DIR__ . '/layout.php';

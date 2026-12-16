@@ -62,5 +62,23 @@ class InterventionModel
         return $st->fetchAll(PDO::FETCH_ASSOC);
     }
     
+public function getBeneficeParJour(): array
+{
+    $sql = "
+        SELECT
+            date(i.date_heure_debut) AS jour,
+            SUM(i.recette) AS total_recette,
+            SUM(i.gasoil) AS total_gasoil,
+            SUM(i.recette) - SUM(i.gasoil) AS benefice
+        FROM intervention i
+        GROUP BY date(i.date_heure_debut)
+        ORDER BY jour
+    ";
+
+    $st = $this->db->query($sql);
+
+    return $st->fetchAll(PDO::FETCH_ASSOC);
+}
+
     
 }
