@@ -4,6 +4,9 @@ use App\Controllers\InterventionController;
 use App\Controllers\SalaireController;
 use App\Controllers\InterventionSaisieController;
 
+Flight::route('GET /', function () {
+    Flight::redirect('/liste');
+});
 // Liste des activités par jour
 Flight::route(
     'GET /liste',

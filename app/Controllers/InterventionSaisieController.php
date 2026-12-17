@@ -66,7 +66,6 @@ class InterventionSaisieController
         );
 
         $_SESSION['message'] = "Intervention enregistrée avec succès.";
-
         header('Location: /intervention');
         exit;
     }

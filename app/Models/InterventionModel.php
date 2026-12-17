@@ -12,12 +12,10 @@ class InterventionModel
     {
         $this->db = $db;
     }
-
     // Liste des tracteurs et chauffeurs par jour
     public function getActiviteParJour(string $date): array
     {
-        $sql = "
-            SELECT
+        $sql = "SELECT
                 t.immatriculation AS tracteur,
                 c.nom AS nom_chauffeur,
                 c.prenom AS prenom_chauffeur,
@@ -41,8 +39,7 @@ class InterventionModel
 
     public function getBeneficeParTracteur(): array
     {
-        $sql = "
-            SELECT
+        $sql = "SELECT
                 t.immatriculation AS tracteur,
                 SUM(i.recette) AS total_recette,
                 SUM(i.gasoil) AS total_gasoil,
@@ -60,8 +57,7 @@ class InterventionModel
 
     public function getBeneficeParJour(): array
     {
-        $sql = "
-            SELECT
+        $sql = " SELECT
                 date(i.date_heure_debut) AS jour,
                 SUM(i.recette) AS total_recette,
                 SUM(i.gasoil) AS total_gasoil,
@@ -79,32 +75,25 @@ class InterventionModel
     // Taux de panne par mois pour chaque tracteur
     public function getTauxPanneParMois(): array
     {
-        $sql = "
-            WITH RECURSIVE jours_panne AS (
+        $sql = "WITH RECURSIVE jours_panne AS (
                 SELECT
                     tracteur_id,
                     date(date_debut) AS jour,
                     date(COALESCE(date_fin, date('now'))) AS fin
                 FROM panne
-
                 UNION ALL
-
                 SELECT
                     tracteur_id,
                     date(jour, '+1 day'),
                     fin
                 FROM jours_panne
-                WHERE jour < fin
-            ),
-
+                WHERE jour < fin),
             jours_ouvrables AS (
                 SELECT DISTINCT
                     tracteur_id,
                     jour
                 FROM jours_panne
-                WHERE strftime('%w', jour) NOT IN ('0', '6')
-            )
-
+                WHERE strftime('%w', jour) NOT IN ('0', '6'))
             SELECT
                 t.id AS tracteur_id,
                 t.immatriculation AS tracteur,
@@ -117,11 +106,8 @@ class InterventionModel
                 t.id,
                 t.immatriculation,
                 strftime('%Y-%m', j.jour)
-            ORDER BY mois, t.id
-        ";
-
+            ORDER BY mois, t.id";
         $st = $this->db->query($sql);
-
         return $st->fetchAll(PDO::FETCH_ASSOC);
     }
 }
