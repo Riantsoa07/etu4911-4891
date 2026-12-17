@@ -43,10 +43,8 @@
                 <?php endforeach; ?>
             </select>
         </p>
-
         <p>
             <label>Parcelle :</label>
-
             <select name="parcelle_id" required>
                 <option value="">Choisir une parcelle</option>
 
@@ -58,37 +56,15 @@
             </select>
         </p>
 
-        <p>
-            <label>Date et heure de début :</label>
-            <input type="datetime-local" name="date_heure_debut" required>
-        </p>
-
-        <p>
-            <label>Date et heure de fin :</label>
-            <input type="datetime-local" name="date_heure_fin" required>
-        </p>
-
-        <p>
-            <label>Recette :</label>
-            <input type="number" name="recette" min="0" step="0.01" required>
-        </p>
-
-        <p>
-            <label>Gasoil :</label>
-            <input type="number" name="gasoil" min="0" step="0.01" required>
-        </p>
-
+        <p><label>Date et heure de début :</label> <input type="datetime-local" name="date_heure_debut" required></p>
+        <p> <label>Date et heure de fin :</label> <input type="datetime-local" name="date_heure_fin" required></p>
+        <p> <label>Recette :</label><input type="number" name="recette" min="0" step="0.01" required>  </p>
+        <p><label>Gasoil :</label> <input type="number" name="gasoil" min="0" step="0.01" required> </p>
         <button type="submit">Enregistrer</button>
-
     </form>
-
     <hr>
-
     <a href="/liste">Voir la liste des interventions</a>
-
     <br><br>
-
     <a href="/salaires">Voir les salaires</a>
-
 </body>
 </html>

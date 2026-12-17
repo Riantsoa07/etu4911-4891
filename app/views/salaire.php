@@ -9,11 +9,8 @@ Flight::set('flight.handle_errors', false);
 <p style="color:red;">
     <?= htmlspecialchars($messageErreur ?? '') ?>
 </p>
-
 <hr>
-
 <h2>1. Afficher les salaires journaliers</h2>
-
 <form method="GET" action="/salaires">
     <label>Choisir une date :</label>
 
@@ -23,12 +20,9 @@ Flight::set('flight.handle_errors', false);
         value="<?= htmlspecialchars($date) ?>"
         required
     >
-
     <button type="submit">Afficher</button>
 </form>
-
 <br>
-
 <table border="1" cellpadding="8" cellspacing="0">
     <tr>
         <th>Chauffeur</th>
@@ -38,57 +32,26 @@ Flight::set('flight.handle_errors', false);
         <th>Pourcentage</th>
         <th>Salaire</th>
     </tr>
-
     <?php if (count($salaires) > 0): ?>
-
         <?php foreach ($salaires as $s): ?>
             <tr>
-                <td>
-                    <?= htmlspecialchars($s['prenom'] . ' ' . $s['nom']) ?>
-                </td>
-
-                <td>
-                    <?= htmlspecialchars($s['immatriculation']) ?>
-                </td>
-
-                <td>
-                    <?= number_format($s['recette_journaliere'], 0, ',', ' ') ?> Ar
-                </td>
-
-                <td>
-                    <?= number_format($s['recette_minimum'], 0, ',', ' ') ?> Ar
-                </td>
-
-                <td>
-                    <?= htmlspecialchars($s['pourcentage_applique']) ?> %
-                </td>
-
-                <td>
-                    <strong>
-                        <?= number_format($s['montant_salaire'], 0, ',', ' ') ?> Ar
-                    </strong>
-                </td>
+                <td><?= htmlspecialchars($s['prenom'] . ' ' . $s['nom']) ?> </td>
+                <td><?= htmlspecialchars($s['immatriculation']) ?> </td>
+                <td><?= number_format($s['recette_journaliere'], 0, ',', ' ') ?> Ar</td>
+                <td><?= number_format($s['recette_minimum'], 0, ',', ' ') ?> Ar </td>
+                <td><?= htmlspecialchars($s['pourcentage_applique']) ?> %</td>
+                <td><strong> <?= number_format($s['montant_salaire'], 0, ',', ' ') ?> Ar </strong></td>
             </tr>
         <?php endforeach; ?>
-
     <?php else: ?>
-
-        <tr>
-            <td colspan="6">Aucun salaire pour cette date.</td>
-        </tr>
-
+        <tr> <td colspan="6">Aucun salaire pour cette date.</td></tr>
     <?php endif; ?>
 </table>
-
 <hr>
-
 <h2>2. Modifier la recette minimum par tracteur</h2>
-
 <?php foreach ($tracteurs as $t): ?>
-
     <form method="POST" action="/salaires/minimum"
           style="margin-bottom:15px;">
-
         <input
             type="hidden"
             name="tracteur_id"
@@ -112,15 +75,10 @@ Flight::set('flight.handle_errors', false);
     </form>
 
 <?php endforeach; ?>
-
 <hr>
-
 <h2>3. Modifier les pourcentages du salaire</h2>
-
 <form method="POST" action="/salaires/pourcentages">
-
     <label>Taux inférieur (%) :</label>
-
     <input
         type="number"
         name="taux_bas"
@@ -130,11 +88,8 @@ Flight::set('flight.handle_errors', false);
         value="<?= htmlspecialchars($taux['taux_bas']) ?>"
         required
     >
-
     <br><br>
-
     <label>Taux supérieur (%) :</label>
-
     <input
         type="number"
         name="taux_haut"
