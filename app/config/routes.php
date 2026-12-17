@@ -3,6 +3,7 @@
 use App\Controllers\InterventionController;
 use App\Controllers\SalaireController;
 use App\Controllers\InterventionSaisieController;
+use App\Controllers\StatiqueController;
 
 // Liste des activités par jour
 Flight::route(
@@ -37,4 +38,11 @@ Flight::route(
 Flight::route(
     'POST /intervention/ajouter',
     [InterventionSaisieController::class, 'ajouter']
+);
+
+
+
+Flight::route(
+    'GET /statistiques',
+    [StatiqueController::class, 'index']
 );
